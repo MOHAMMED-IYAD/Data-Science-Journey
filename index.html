@@ -1,532 +1,291 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Data Science Journey</title>
-
-<script src="https://cdn.jsdelivr.net/pyodide/v0.25.1/full/pyodide.js"></script>
-<!-- Bootstrap -->
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-<!-- AOS -->
-<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-
-<!-- Font -->
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
-
-<style>
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
-
-html{
-    scroll-behavior:smooth;
-}
-
-body{
-    background:#05060a;
-    color:white;
-    font-family:'Inter',sans-serif;
-    overflow-x:hidden;
-}
-
-/* NAVBAR */
-
-.navbar{
-    background:rgba(0,0,0,0.55);
-    backdrop-filter:blur(10px);
-    padding:15px 0;
-}
-
-.navbar-brand{
-    font-weight:800;
-    font-size:1.3rem;
-}
-
-.nav-link{
-    color:white !important;
-    margin-left:15px;
-    transition:.3s;
-}
-
-.nav-link:hover{
-    color:#d1d5db !important;
-}
-
-/* HERO */
-
-.hero{
-    position:relative;
-    height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    text-align:center;
-    overflow:hidden;
-    background:linear-gradient(to bottom,#05060a,#0f0f0f);
-}
-
-#hero-stars{
-    position:absolute;
-    top:0;
-    left:0;
-    width:100%;
-    height:100%;
-    z-index:0;
-}
-
-.hero-content{
-    position:relative;
-    z-index:2;
-}
-
-.hero h1{
-    font-size:4rem;
-    font-weight:800;
-    margin-bottom:20px;
-}
-
-.hero p{
-    font-size:1.2rem;
-    color:#d1d5db;
-}
-
-/* SECTION */
-
-section{
-    padding:100px 0;
-}
-
-/* MAIN CARD */
-
-.main-card{
-    background:#111;
-    border:1px solid rgba(255,255,255,0.08);
-    border-radius:24px;
-    overflow:hidden;
-    transition:.4s;
-    box-shadow:0 0 30px rgba(0,0,0,0.4);
-}
-
-.main-card:hover{
-    transform:translateY(-10px) scale(1.01);
-    box-shadow:0 0 35px rgba(255,255,255,0.12);
-}
-
-.main-card img{
-    width:100%;
-    height:320px;
-    object-fit:cover;
-    transition:.5s;
-}
-
-.main-card:hover img{
-    transform:scale(1.05);
-}
-
-.content{
-    padding:35px;
-}
-
-.content h2{
-    font-size:2.3rem;
-    margin-bottom:20px;
-    font-weight:700;
-}
-
-.content p{
-    color:#d1d5db;
-    line-height:1.9;
-    font-size:1.05rem;
-}
-
-/* COMPARISON */
-
-.compare-box{
-    background:#111;
-    border-radius:20px;
-    padding:40px;
-}
-
-.table{
-    margin-top:30px;
-}
-
-/* PROJECTS */
-
-.project-card{
-    background:#111;
-    border-radius:20px;
-    overflow:hidden;
-    transition:.4s;
-    cursor:pointer;
-    height:100%;
-}
-
-.project-card:hover{
-    transform:translateY(-10px) scale(1.03);
-    box-shadow:0 0 30px rgba(255,255,255,0.12);
-}
-
-.project-card img{
-    width:100%;
-    height:220px;
-    object-fit:cover;
-    transition:.5s;
-}
-
-.project-card:hover img{
-    transform:scale(1.08);
-}
-
-.project-body{
-    padding:20px;
-}
-
-.project-body p{
-    color:#d1d5db;
-}
-
-/* CODE */
-
-.code-box{
-    background:#0a0a0a;
-    border-radius:18px;
-    padding:20px;
-    margin-top:25px;
-    overflow:auto;
-}
-
-textarea{
-    width:100%;
-    height:250px;
-    background:#0a0a0a;
-    color:white;
-    border:none;
-    border-radius:18px;
-    padding:20px;
-    font-size:15px;
-    outline:none;
-    resize:none;
-    margin-top:20px;
-}
-
-.run-btn{
-    margin-top:20px;
-    padding:14px 35px;
-    border:none;
-    border-radius:12px;
-    background:white;
-    color:black;
-    font-weight:bold;
-    transition:.3s;
-}
-
-.run-btn:hover{
-    transform:scale(1.05);
-}
-
-.output{
-    margin-top:25px;
-    background:#0a0a0a;
-    padding:20px;
-    border-radius:18px;
-    color:#d1d5db;
-    min-height:90px;
-}
-
-/* FOOTER */
-
-footer{
-    text-align:center;
-    padding:30px;
-    color:#9ca3af;
-}
-
-/* MOBILE */
-
-@media(max-width:768px){
-
-.hero h1{
-    font-size:2.5rem;
-}
-
-.content h2{
-    font-size:1.8rem;
-}
-
-.main-card img{
-    height:240px;
-}
-
-}
-
-</style>
-</head>
-
-<body>
-
-<!-- NAVBAR -->
-
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
-
-<div class="container">
-
-<a class="navbar-brand" href="#">
-Data Science Journey
-</a>
-
-<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
-<span class="navbar-toggler-icon"></span>
-</button>
-
-<div class="collapse navbar-collapse" id="navMenu">
-
-<ul class="navbar-nav ms-auto">
-
-<li class="nav-item">
-<a class="nav-link" href="#home">Home</a>
-</li>
-
-<li class="nav-item">
-<a class="nav-link" href="#science">Data Science</a>
-</li>
-
-<li class="nav-item">
-<a class="nav-link" href="#analysis">Data Analysis</a>
-</li>
-
-<li class="nav-item">
-<a class="nav-link" href="#compare">Comparison</a>
-</li>
-
-<li class="nav-item">
-<a class="nav-link" href="#dataframes">DataFrames</a>
-</li>
-
-<li class="nav-item">
-<a class="nav-link" href="#visualization">Visualization</a>
-</li>
-
-<li class="nav-item">
-<a class="nav-link" href="#playground">Playground</a>
-</li>
-
-<li class="nav-item">
-<a class="nav-link" href="#projects">Projects</a>
-</li>
-
-</ul>
-
-</div>
-
-</div>
-
-</nav>
-
-<!-- HERO -->
-
-<section class="hero" id="home">
-
-<canvas id="hero-stars"></canvas>
-
-<div class="hero-content" data-aos="fade-up">
-
-<h1>Data Science Journey 🚀</h1>
-
-<p>
-Python • AI • Data Analysis • Machine Learning
-</p>
-
-</div>
-
-</section>
-
-<!-- DATA SCIENCE -->
-
-<section id="science">
-
-<div class="container">
-
-<div class="main-card" data-aos="fade-up">
-
-<img src="https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Data Science">
-
-<div class="content">
-
-<h2>🧠 Data Science</h2>
-
-<p>
-Data Science combines programming, statistics,
-machine learning, and artificial intelligence
-to extract insights and build smart systems.
-</p>
-
-<p>
-It is used in recommendation systems,
-AI applications, healthcare, and business analytics.
-</p>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- DATA ANALYSIS -->
-
-<section id="analysis">
-
-<div class="container">
-
-<div class="main-card" data-aos="fade-up">
-
-<img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=80">
-
-<div class="content">
-
-<h2>📊 Data Analysis</h2>
-
-<p>
-Data Analysis focuses on understanding data,
-finding patterns, and creating charts and reports.
-</p>
-
-<p>
-Analysts use tools like Pandas and Matplotlib
-to visualize and analyze datasets efficiently.
-</p>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- COMPARISON -->
-
-<section id="compare" style="background:#000; color:#fff; padding:80px 20px;">
-  <div style="max-width:1000px; margin:auto;">
-
-    <!-- Title -->
-    <div style="text-align:center; margin-bottom:50px;">
-      <h2 style="font-size:32px; margin-bottom:10px;">
-        Data Science vs Data Analysis
-      </h2>
-      <p style="color:#aaa;">
-        Simple and clear comparison
-      </p>
-    </div>
-
-    <!-- Cards -->
-    <div style="display:flex; gap:25px; flex-wrap:wrap; justify-content:center;">
-
-      <!-- Left -->
-      <div style="flex:1; min-width:300px; background:#111; border:1px solid #333; padding:30px; border-radius:12px;">
-        <h3 style="margin-bottom:20px; border-bottom:1px solid #333; padding-bottom:10px;">
-          Data Science
-        </h3>
-
-        <p style="margin:12px 0; color:#ddd;">Machine Learning</p>
-        <p style="margin:12px 0; color:#ddd;">Prediction & Forecasting</p>
-        <p style="margin:12px 0; color:#ddd;">Artificial Intelligence Systems</p>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Data Science Journey</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.25.1/full/pyodide.js"></script>
+    <!-- Bootstrap -->
+
+    <!-- AOS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <!-- Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+      <div class="container">
+        <a class="navbar-brand" href="#"> Data Science Journey </a>
+
+        <button
+          class="navbar-toggler"
+          data-bs-toggle="collapse"
+          data-bs-target="#navMenu"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="#home">Home</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="#science">Data Science</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="#analysis">Data Analysis</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="#compare">Comparison</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="#dataframes">DataFrames</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="#visualization">Visualization</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="#playground">Playground</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="#projects">Projects</a>
+            </li>
+          </ul>
+        </div>
       </div>
+    </nav>
 
-      <!-- Right -->
-      <div style="flex:1; min-width:300px; background:#111; border:1px solid #333; padding:30px; border-radius:12px;">
-        <h3 style="margin-bottom:20px; border-bottom:1px solid #333; padding-bottom:10px;">
-          Data Analysis
-        </h3>
+    <!-- HERO -->
 
-        <p style="margin:12px 0; color:#ddd;">Charts & Reports</p>
-        <p style="margin:12px 0; color:#ddd;">Understanding Data</p>
-        <p style="margin:12px 0; color:#ddd;">Data Visualization</p>
+    <section class="hero" id="home">
+      <canvas id="hero-stars"></canvas>
+
+      <div class="hero-content" data-aos="fade-up">
+        <h1>Data Science Journey 🚀</h1>
+
+        <p>Python • AI • Data Analysis • Machine Learning</p>
       </div>
+    </section>
 
-    </div>
+    <!-- DATA SCIENCE -->
 
-  </div>
-</section>
+    <section id="science">
+      <div class="container">
+        <div class="main-card" data-aos="fade-up">
+          <img
+            src="https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?auto=compress&cs=tinysrgb&w=1600"
+            alt="Data Science"
+          />
 
-<!-- DATAFRAMES -->
+          <div class="content">
+            <h2>🧠 Data Science</h2>
 
-<section id="dataframes">
+            <p>
+              Data Science combines programming, statistics, machine learning,
+              and artificial intelligence to extract insights and build smart
+              systems.
+            </p>
 
-<div class="container">
+            <p>
+              It is used in recommendation systems, AI applications, healthcare,
+              and business analytics.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<div class="main-card" data-aos="fade-up">
+    <!-- DATA ANALYSIS -->
 
-<img src="https://images.pexels.com/photos/669615/pexels-photo-669615.jpeg?auto=compress&cs=tinysrgb&w=1600">
+    <section id="analysis">
+      <div class="container">
+        <div class="main-card" data-aos="fade-up">
+          <img
+            src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=80"
+          />
 
-<div class="content">
+          <div class="content">
+            <h2>📊 Data Analysis</h2>
 
-<h2>📊 Pandas & DataFrames</h2>
+            <p>
+              Data Analysis focuses on understanding data, finding patterns, and
+              creating charts and reports.
+            </p>
 
-<p>
-DataFrames are tables used to organize and analyze data efficiently using Pandas.
-</p>
+            <p>
+              Analysts use tools like Pandas and Matplotlib to visualize and
+              analyze datasets efficiently.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<p>
-Pandas helps read CSV files, filter rows, clean data,
-and explore datasets easily.
-</p>
+    <!-- COMPARISON -->
 
-<div class="code-box">
+    <section
+      id="compare"
+      style="background: #000; color: #fff; padding: 80px 20px"
+    >
+      <div style="max-width: 1000px; margin: auto">
+        <!-- Title -->
+        <div style="text-align: center; margin-bottom: 50px">
+          <h2 style="font-size: 32px; margin-bottom: 10px">
+            Data Science vs Data Analysis
+          </h2>
+          <p style="color: #aaa">Simple and clear comparison</p>
+        </div>
 
-<pre style="color:white;margin:0;">
+        <!-- Cards -->
+        <div
+          style="
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+          "
+        >
+          <!-- Left -->
+          <div
+            style="
+              flex: 1;
+              min-width: 300px;
+              background: #111;
+              border: 1px solid #333;
+              padding: 30px;
+              border-radius: 12px;
+            "
+          >
+            <h3
+              style="
+                margin-bottom: 20px;
+                border-bottom: 1px solid #333;
+                padding-bottom: 10px;
+              "
+            >
+              Data Science
+            </h3>
+
+            <p style="margin: 12px 0; color: #ddd">Machine Learning</p>
+            <p style="margin: 12px 0; color: #ddd">Prediction & Forecasting</p>
+            <p style="margin: 12px 0; color: #ddd">
+              Artificial Intelligence Systems
+            </p>
+          </div>
+
+          <!-- Right -->
+          <div
+            style="
+              flex: 1;
+              min-width: 300px;
+              background: #111;
+              border: 1px solid #333;
+              padding: 30px;
+              border-radius: 12px;
+            "
+          >
+            <h3
+              style="
+                margin-bottom: 20px;
+                border-bottom: 1px solid #333;
+                padding-bottom: 10px;
+              "
+            >
+              Data Analysis
+            </h3>
+
+            <p style="margin: 12px 0; color: #ddd">Charts & Reports</p>
+            <p style="margin: 12px 0; color: #ddd">Understanding Data</p>
+            <p style="margin: 12px 0; color: #ddd">Data Visualization</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DATAFRAMES -->
+
+    <section id="dataframes">
+      <div class="container">
+        <div class="main-card" data-aos="fade-up">
+          <img
+            src="https://images.pexels.com/photos/669615/pexels-photo-669615.jpeg?auto=compress&cs=tinysrgb&w=1600"
+          />
+
+          <div class="content">
+            <h2>📊 Pandas & DataFrames</h2>
+
+            <p>
+              DataFrames are tables used to organize and analyze data
+              efficiently using Pandas.
+            </p>
+
+            <p>
+              Pandas helps read CSV files, filter rows, clean data, and explore
+              datasets easily.
+            </p>
+
+            <div class="code-box">
+              <pre style="color: white; margin: 0">
 import pandas as pd
 
 df = pd.read_csv("data.csv")
 
 print(df.head())
-</pre>
+</pre
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-</div>
+    <!-- VISUALIZATION -->
 
-</div>
+    <section id="visualization">
+      <div class="container">
+        <div class="main-card" data-aos="fade-up">
+          <img
+            src="https://images.pexels.com/photos/590022/pexels-photo-590022.jpeg?auto=compress&cs=tinysrgb&w=1600"
+            alt="Data Visualization"
+          />
 
-</div>
+          <div class="content">
+            <h2>📈 Data Visualization</h2>
 
-</div>
+            <p>
+              Visualization transforms raw data into charts and graphs that help
+              understand patterns and trends.
+            </p>
 
-</section>
+            <p>
+              Using Matplotlib, we can create line charts, bar charts, and pie
+              charts.
+            </p>
 
-<!-- VISUALIZATION -->
-
-<section id="visualization">
-
-<div class="container">
-
-<div class="main-card" data-aos="fade-up">
-
-<img src="https://images.pexels.com/photos/590022/pexels-photo-590022.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Data Visualization">
-
-<div class="content">
-
-<h2>📈 Data Visualization</h2>
-
-<p>
-Visualization transforms raw data into charts and graphs
-that help understand patterns and trends.
-</p>
-
-<p>
-Using Matplotlib, we can create line charts,
-bar charts, and pie charts.
-</p>
-
-<div class="code-box">
-
-<pre style="color:white;margin:0;">
+            <div class="code-box">
+              <pre style="color: white; margin: 0">
 import matplotlib.pyplot as plt
 
 x = [1,2,3,4]
@@ -534,280 +293,137 @@ y = [10,20,30,40]
 
 plt.plot(x,y)
 plt.show()
-</pre>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- PLAYGROUND -->
-
-<section id="playground">
-
-<div class="container">
-
-<div class="main-card">
-
-<div class="content">
-
-<h2>💻 Python Playground</h2>
-
-<p>Write Python code (Live Simulation Mode 🚀)</p>
-
-<textarea id="codeArea">print("Hello Mohamed 🚀")</textarea>
-
-<button class="run-btn" onclick="runPython()">
-Run Code
-</button>
-
-<pre class="output" id="output">Ready...</pre>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- PROJECTS -->
-
-<section id="projects">
-
-<div class="container">
-
-<h2 class="text-center mb-5" data-aos="fade-up">
-🚀 Projects
-</h2>
-
-<div class="row g-4">
-
-<!-- PROJECT 1 -->
-<div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
-
-<div class="project-card">
-
-<img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80" class="project-img">
-
-<div class="project-body">
-
-<span class="badge bg-secondary mb-2">Python</span>
-
-<h5>ATM System</h5>
-
-<p>A banking simulation using loops and conditions.</p>
-
-<a href="https://colab.research.google.com/drive/1zDg_2sLqlqX8ZVGiOk6_6kGSZqGm2ERC#scrollTo=IaYfFrdFTYv8&line=25&uniqifier=1"
-target="_blank" class="btn btn-outline-light btn-sm mt-2">
-View Project
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-<!-- PROJECT 2 -->
-<div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
-
-<div class="project-card">
-
-<img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80" class="project-img">
-
-<div class="project-body">
-
-<span class="badge bg-secondary mb-2">Python</span>
-
-<h5>ChatBot</h5>
-
-<p>Rule-based chatbot built using Python for handling basic user interactions.</p>
-
-<a href="https://colab.research.google.com/drive/1zDg_2sLqlqX8ZVGiOk6_6kGSZqGm2ERC?usp=sharing"
-target="_blank" class="btn btn-outline-light btn-sm mt-2">
-View Project
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-<!-- PROJECT 3 -->
-<div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
-
-<div class="project-card">
-
-<img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80" class="project-img">
-
-<div class="project-body">
-
-<span class="badge bg-secondary mb-2">Data Analysis</span>
-
-<h5>Data Analysis Project</h5>
-
-<p>Data visualization using Pandas & Matplotlib to analyze company profits datasets.</p>
-
-<a href="https://colab.research.google.com/drive/1gN8qI5H8T6j44MZNOo-7IfCL3DVFc3Vq?usp=sharing"
-target="_blank" class="btn btn-outline-light btn-sm mt-2">
-View Project
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-<!-- FOOTER -->
-
-<footer>
-Made by MILR 🚀
-</footer>
-
-<!-- Bootstrap -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-<!-- AOS -->
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-
-<script>
-AOS.init({ duration: 1000 });
-
-/* ===================== */
-/* 🌌 STARS (FIXED & SAFE) */
-/* ===================== */
-
-const canvas = document.getElementById("hero-stars");
-const ctx = canvas.getContext("2d");
-
-function resizeCanvas(){
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-}
-
-resizeCanvas();
-
-let stars = [];
-
-for(let i = 0; i < 120; i++){
-    stars.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        r: Math.random() * 1.5,
-        d: Math.random() * 0.5
-    });
-}
-
-function draw(){
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = "white";
-
-    for(let i = 0; i < stars.length; i++){
-        let s = stars[i];
-
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fill();
-
-        s.y += s.d;
-
-        if(s.y > canvas.height){
-            s.y = 0;
-            s.x = Math.random() * canvas.width;
-        }
-    }
-
-    requestAnimationFrame(draw);
-}
-
-draw();
-
-window.addEventListener("resize", resizeCanvas);
-
-
-/* ===================== */
-/* 💻 PLAYGROUND (FIXED - NO PYODIDE) */
-/* ===================== */
-
-function runPython(){
-
-    let code = document.getElementById("codeArea").value;
-    let output = document.getElementById("output");
-
-    code = code.trim();
-
-    try {
-
-        /* ===================== */
-        /* print() support */
-        /* ===================== */
-        if(code.startsWith("print(")){
-
-            let text = code
-                .replace("print(", "")
-                .replace(")", "")
-                .replaceAll('"', "")
-                .replaceAll("'", "");
-
-            output.innerHTML = text;
-            return;
-        }
-
-        /* ===================== */
-        /* math support */
-        /* ===================== */
-        if(/^[0-9+\-*/ ().]+$/.test(code)){
-            output.innerHTML = eval(code);
-            return;
-        }
-
-        /* ===================== */
-        /* for loop (simple) */
-        /* ===================== */
-        if(code.includes("for") && code.includes("range")){
-
-            let match = code.match(/range\((\d+)\)/);
-
-            if(match){
-                let n = parseInt(match[1]);
-                let result = "";
-
-                for(let i = 0; i < n; i++){
-                    result += i + "\n";
-                }
-
-                output.innerHTML = `<pre>${result}</pre>`;
-                return;
-            }
-        }
-
-        /* ===================== */
-        /* fallback */
-        /* ===================== */
-        output.innerHTML =
-`⚠️ Supported:
-- print("text")
-- math (2+2)
-- for i in range(n)`;
-
-    } catch(err){
-        output.innerHTML = "Error: " + err;
-    }
-}
-</script>
-
-</body>
+</pre
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAYGROUND -->
+
+    <section id="playground">
+      <div class="container">
+        <div class="main-card">
+          <div class="content">
+            <h2>💻 Python Playground</h2>
+
+            <p>Write Python code (Live Simulation Mode 🚀)</p>
+
+            <textarea id="codeArea">print("Hello Mohamed 🚀")</textarea>
+
+            <button class="run-btn" onclick="runPython()">Run Code</button>
+
+            <pre class="output" id="output">Ready...</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+
+    <section id="projects">
+      <div class="container">
+        <h2 class="text-center mb-5" data-aos="fade-up">🚀 Projects</h2>
+
+        <div class="row g-4">
+          <!-- PROJECT 1 -->
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="project-card">
+              <img
+                src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80"
+                class="project-img"
+              />
+
+              <div class="project-body">
+                <span class="badge bg-secondary mb-2">Python</span>
+
+                <h5>ATM System</h5>
+
+                <p>A banking simulation using loops and conditions.</p>
+
+                <a
+                  href="https://colab.research.google.com/drive/1zDg_2sLqlqX8ZVGiOk6_6kGSZqGm2ERC#scrollTo=IaYfFrdFTYv8&line=25&uniqifier=1"
+                  target="_blank"
+                  class="btn btn-outline-light btn-sm mt-2"
+                >
+                  View Project
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- PROJECT 2 -->
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="project-card">
+              <img
+                src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80"
+                class="project-img"
+              />
+
+              <div class="project-body">
+                <span class="badge bg-secondary mb-2">Python</span>
+
+                <h5>ChatBot</h5>
+
+                <p>
+                  Rule-based chatbot built using Python for handling basic user
+                  interactions.
+                </p>
+
+                <a
+                  href="https://colab.research.google.com/drive/1zDg_2sLqlqX8ZVGiOk6_6kGSZqGm2ERC?usp=sharing"
+                  target="_blank"
+                  class="btn btn-outline-light btn-sm mt-2"
+                >
+                  View Project
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- PROJECT 3 -->
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="project-card">
+              <img
+                src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80"
+                class="project-img"
+              />
+
+              <div class="project-body">
+                <span class="badge bg-secondary mb-2">Data Analysis</span>
+
+                <h5>Data Analysis Project</h5>
+
+                <p>
+                  Data visualization using Pandas & Matplotlib to analyze
+                  company profits datasets.
+                </p>
+
+                <a
+                  href="https://colab.research.google.com/drive/1gN8qI5H8T6j44MZNOo-7IfCL3DVFc3Vq?usp=sharing"
+                  target="_blank"
+                  class="btn btn-outline-light btn-sm mt-2"
+                >
+                  View Project
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- FOOTER -->
+
+    <footer>Made by MILR 🚀</footer>
+
+    <!-- Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- AOS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script src="script.js"></script>
+  </body>
 </html>
